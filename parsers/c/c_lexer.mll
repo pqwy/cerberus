@@ -174,7 +174,13 @@ let cerb_extra_keywords: (string * Tokens.token) list =
 
 let cerb_builtins: (string * Tokens.token) list =
   [ "__builtin_assert"  , BUILTIN_ASSERT
-  ; "__builtin_offsetof", BUILTIN_OFFSETOF ]
+  ; "__builtin_offsetof", BUILTIN_OFFSETOF
+  (* GCC *)
+  ; "__builtin_add_overflow", NAME "__cerb_builtin_add_overflow"
+  ; "__builtin_sub_overflow", NAME "__cerb_builtin_sub_overflow"
+  ; "__builtin_mul_overflow", NAME "__cerb_builtin_mul_overflow"
+  (* clang *)
+  ; "__builtin_va_list", NAME "__cerb_va_list" ]
 
 
 let mk_lexicon conf : (string, token) Hashtbl.t =
